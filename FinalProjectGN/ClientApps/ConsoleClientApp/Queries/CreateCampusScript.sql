@@ -115,7 +115,7 @@ CREATE TABLE [dbo].[PersonTBL] (
     [LastName]      NVARCHAR (50)  NOT NULL,
     [CityId]        INT            NOT NULL,
     [Phone]         NVARCHAR (255) NOT NULL,
-    [Birthday]      DATE           NOT NULL,
+    [Birthday]      DATE           NOT NULL DEFAULT (CONVERT(DATE, '2000-01-01')), --[Birthday] DATE NOT NULL DEFAULT '2000-01-01'
     [CreateAt]      DATETIME       DEFAULT (sysdatetime()) NOT NULL,
     [PhotoFileName] NVARCHAR (255) DEFAULT ('DefaultImg.png') NOT NULL,
     [Street]        NVARCHAR (50)  NOT NULL, 
