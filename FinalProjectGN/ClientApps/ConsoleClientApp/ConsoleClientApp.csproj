@@ -65,18 +65,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <None Include="App_Data\.gitkeep" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="ViewModel\" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="App_Data\Database.mdf">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="App_Data\Database_log.ldf">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-      <DependentUpon>Database.mdf</DependentUpon>
-    </Content>
     <Content Include="Queries\CreateCampusScript.sql" />
     <Content Include="Queries\DeleteCampusTablesScript.sql" />
     <Content Include="Queries\InsertCampusScript.sql" />
