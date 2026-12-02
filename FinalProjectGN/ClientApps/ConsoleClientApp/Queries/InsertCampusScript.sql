@@ -113,6 +113,11 @@ INSERT INTO [dbo].[UserTBL] ([Username], [PasswordHash], [Role], [PersonId], [Is
 (N'stud_noa',  N'hashed_pass_000', 3, 4, 1);   -- סטודנטית מועמדת (נועה גולן)
 GO
 
+-- מנהל מערכת (Id 1: אבי כהן)
+INSERT INTO [dbo].[AdminTBL] ([Id], [AppointmentDate], [Department]) VALUES 
+(1, '2020-09-01', N'הנהלת הקמפוס ומערכות מידע');
+GO
+
 -- =============================================
 -- 3. רישום לשיעורים וציונים (LessonTBL)
 -- =============================================

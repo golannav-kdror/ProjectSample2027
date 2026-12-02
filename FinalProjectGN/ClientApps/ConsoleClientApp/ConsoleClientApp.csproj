@@ -58,8 +58,36 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Model\AcademicRank.cs" />
+    <Compile Include="Model\AcademicRanksList.cs" />
+    <Compile Include="Model\AcademicYear.cs" />
+    <Compile Include="Model\AcademicYearsList.cs" />
+    <Compile Include="Model\Admin.cs" />
+    <Compile Include="Model\AdminsList.cs" />
     <Compile Include="Model\BaseEntity.cs" />
+    <Compile Include="Model\CitiesList.cs" />
+    <Compile Include="Model\City.cs" />
+    <Compile Include="Model\Course.cs" />
+    <Compile Include="Model\CoursesList.cs" />
+    <Compile Include="Model\Degree.cs" />
+    <Compile Include="Model\DegreesList.cs" />
+    <Compile Include="Model\Lesson.cs" />
+    <Compile Include="Model\LessonsList.cs" />
     <Compile Include="Model\Person.cs" />
+    <Compile Include="Model\Role.cs" />
+    <Compile Include="Model\RolesList.cs" />
+    <Compile Include="Model\Semester.cs" />
+    <Compile Include="Model\SemesterInAYear.cs" />
+    <Compile Include="Model\SemesterInAYearsList.cs" />
+    <Compile Include="Model\SemestersList.cs" />
+    <Compile Include="Model\Student.cs" />
+    <Compile Include="Model\StudentsList.cs" />
+    <Compile Include="Model\StudentStatus.cs" />
+    <Compile Include="Model\StudentStatusesList.cs" />
+    <Compile Include="Model\Teacher.cs" />
+    <Compile Include="Model\TeachersList.cs" />
+    <Compile Include="Model\User.cs" />
+    <Compile Include="Model\UsersList.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

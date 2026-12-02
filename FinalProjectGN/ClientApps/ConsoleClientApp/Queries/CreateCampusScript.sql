@@ -168,6 +168,17 @@ CREATE TABLE [dbo].[UserTBL] (
 );
 GO
 
+-- Create Table Query for AdminTBL
+CREATE TABLE [dbo].[AdminTBL] (
+    [Id]              INT           NOT NULL,
+    [AppointmentDate] DATE          DEFAULT (GETDATE()) NOT NULL,
+    [Department]      NVARCHAR (50) NOT NULL,
+    CONSTRAINT [PK_AdminTBL] PRIMARY KEY CLUSTERED ([Id] ASC),
+    CONSTRAINT [FK_AdminTBL_PersonTBL] FOREIGN KEY ([Id]) REFERENCES [dbo].[PersonTBL] ([Id])
+);
+GO
+
+
 --Create Table Query for LessonTBL
 CREATE TABLE [dbo].[LessonTBL] (
     [ID]      INT      IDENTITY (1, 1) NOT NULL,

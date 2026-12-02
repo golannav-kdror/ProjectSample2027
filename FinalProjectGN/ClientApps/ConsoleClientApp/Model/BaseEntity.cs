@@ -1,19 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
+﻿// BaseEntity.cs
 namespace Model
 {
-    public class BaseEntity
+    /// <summary>
+    /// מחלקת בסיס אבסטרקטית לכל ישויות המערכת.
+    /// מכילה את המפתח הראשי המשותף לכל הטבלאות במסד הנתונים.
+    /// </summary>
+    public abstract class BaseEntity
     {
         private int id;
+
         public int Id
         {
             get { return id; }
             set { id = value; }
         }
-
     }
 }
