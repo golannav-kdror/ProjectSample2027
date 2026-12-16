@@ -1,0 +1,1141 @@
+=== AcademicRank.cs === 
+﻿// AcademicRank.cs
+namespace Model
+{
+    /// <summary>
+    /// מייצגת דרגה אקדמית של מרצה מתוך טבלת AcademicRankTBL
+    /// </summary>
+    public class AcademicRank : BaseEntity
+    {
+        private string rankName;
+
+        public string RankName
+        {
+            get { return rankName; }
+            set { rankName = value; }
+        }
+
+        public AcademicRank() { }
+    }
+}
+
+=== AcademicRanksList.cs === 
+﻿// AcademicRanksList.cs
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Model
+{
+    public class AcademicRanksList : List<AcademicRank>
+    {
+        public AcademicRanksList() { }
+        public AcademicRanksList(IEnumerable<AcademicRank> list) : base(list) { }
+        public AcademicRanksList(IEnumerable<BaseEntity> list)
+            : base(list.Cast<AcademicRank>().ToList()) { }
+
+        // מיון דרגות אקדמיות לפי היררכיה (מזהה)
+        public AcademicRanksList OrderByRankLevel()
+        {
+            return new AcademicRanksList(this.OrderBy(r => r.Id));
+        }
+    }
+}
+
+=== AcademicYear.cs === 
+﻿// AcademicYear.cs
+namespace Model
+{
+    /// <summary>
+    /// מייצגת שנת לימודים אקדמית מתוך טבלת AcademicYearTBL
+    /// </summary>
+    public class AcademicYear : BaseEntity
+    {
+        private string academicYearName;
+
+        public string AcademicYearName
+        {
+            get { return academicYearName; }
+            set { academicYearName = value; }
+        }
+
+        public AcademicYear() { }
+    }
+}
+
+=== AcademicYearsList.cs === 
+﻿// AcademicYearsList.cs
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Model
+{
+    public class AcademicYearsList : List<AcademicYear>
+    {
+        public AcademicYearsList() { }
+        public AcademicYearsList(IEnumerable<AcademicYear> list) : base(list) { }
+        public AcademicYearsList(IEnumerable<BaseEntity> list)
+            : base(list.Cast<AcademicYear>().ToList()) { }
+
+        // מיון שנות לימוד מהחדשה לישנה
+        public AcademicYearsList OrderByYearDescending()
+        {
+            return new AcademicYearsList(this.OrderByDescending(y => y.AcademicYearName));
+        }
+    }
+}
+
+=== CitiesList.cs === 
+﻿// CitiesList.cs
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Model
+{
+    public class CitiesList : List<City>
+    {
+        // 1. בנאי ריק
+        public CitiesList() { }
+
+        // 2. בנאי המקבל אוסף של City
+        public CitiesList(IEnumerable<City> list) : base(list) { }
+
+        // 3. בנאי הממיר אוסף כללי של BaseEntity לאוסף City
+        public CitiesList(IEnumerable<BaseEntity> list)
+            : base(list.Cast<City>().ToList()) { }
+
+        // מיון ערים לפי שם בסדר עולה (א-ב)
+        public CitiesList OrderByName()
+        {
+            return new CitiesList(this.OrderBy(c => c.CityName));
+        }
+
+        // סינון ערים לפי מחרוזת חיפוש
+        public CitiesList FilterByName(string text)
+        {
+            return new CitiesList(this.Where(c => c.CityName != null && c.CityName.Contains(text)));
+        }
+    }
+}
+
+=== City.cs === 
+﻿// City.cs
+namespace Model
+{
+    /// <summary>
+    /// מייצגת עיר מתוך טבלת CityTBL
+    /// </summary>
+    public class City : BaseEntity
+    {
+        private string cityName;
+
+        public string CityName
+        {
+            get { return cityName; }
+            set { cityName = value; }
+        }
+
+        public City() { }
+    }
+}
+
+=== Course.cs === 
+﻿// Course.cs
+namespace Model
+{
+    /// <summary>
+    /// מייצגת קורס אקדמי מתוך טבלת CourseTBL
+    /// </summary>
+    public class Course : BaseEntity
+    {
+        private string courseName;
+        private string description;
+        private int credits;
+
+        public string CourseName
+        {
+            get { return courseName; }
+            set { courseName = value; }
+        }
+
+        public string Description
+        {
+            get { return description; }
+            set { description = value; }
+        }
+
+        public int Credits
+        {
+            get { return credits; }
+            set { credits = value; }
+        }
+
+        public Course() { }
+    }
+}
+
+=== CoursesList.cs === 
+﻿// CoursesList.cs
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Model
+{
+    public class CoursesList : List<Course>
+    {
+        public CoursesList() { }
+        public CoursesList(IEnumerable<Course> list) : base(list) { }
+        public CoursesList(IEnumerable<BaseEntity> list)
+            : base(list.Cast<Course>().ToList()) { }
+
+        // מיון קורסים לפי נקודות זכות מהגבוה לנמוך
+        public CoursesList OrderByCreditsDescending()
+        {
+            return new CoursesList(this.OrderByDescending(c => c.Credits));
+        }
+
+        // סינון קורסים בעלי מינימום נקודות זכות
+        public CoursesList FilterByMinCredits(int minCredits)
+        {
+            return new CoursesList(this.Where(c => c.Credits >= minCredits));
+        }
+    }
+}
+
+=== Degree.cs === 
+﻿// Degree.cs
+namespace Model
+{
+    /// <summary>
+    /// מייצגת תואר אקדמי (B.Sc, M.A וכו') מתוך טבלת DegreeTBL
+    /// </summary>
+    public class Degree : BaseEntity
+    {
+        private string degreeName;
+
+        public string DegreeName
+        {
+            get { return degreeName; }
+            set { degreeName = value; }
+        }
+
+        public Degree() { }
+    }
+}
+
+=== DegreesList.cs === 
+﻿// DegreesList.cs
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Model
+{
+    public class DegreesList : List<Degree>
+    {
+        public DegreesList() { }
+        public DegreesList(IEnumerable<Degree> list) : base(list) { }
+        public DegreesList(IEnumerable<BaseEntity> list)
+            : base(list.Cast<Degree>().ToList()) { }
+
+        // מיון תארים לפי שם
+        public DegreesList OrderByName()
+        {
+            return new DegreesList(this.OrderBy(d => d.DegreeName));
+        }
+    }
+}
+
+=== Lesson.cs === 
+﻿// Lesson.cs
+namespace Model
+{
+    /// <summary>
+    /// מייצגת רישום של סטודנט לקורס אצל מרצה בסמסטר מסוים (טבלת קישור LessonTBL).
+    /// מתרגמת את ארבעת המפתחות הזרים לאובייקטים מלאים.
+    /// </summary>
+    public class Lesson : BaseEntity
+    {
+        private Student student;                 // יחס הכלה במקום StudentId
+        private Teacher teacher;                 // יחס הכלה במקום TeacherId
+        private Course course;                   // יחס הכלה במקום CourseId
+        private int? grade;                      // Nullable int כי ב-SQL העמודה Grade מאפשרת NULL (טרם הוזן ציון)
+        private SemesterInAYear semesterInAYear; // יחס הכלה במקום SemesterInAYearId
+
+        public Student Student
+        {
+            get { return student; }
+            set { student = value; }
+        }
+
+        public Teacher Teacher
+        {
+            get { return teacher; }
+            set { teacher = value; }
+        }
+
+        public Course Course
+        {
+            get { return course; }
+            set { course = value; }
+        }
+
+        public int? Grade
+        {
+            get { return grade; }
+            set { grade = value; }
+        }
+
+        public SemesterInAYear SemesterInAYear
+        {
+            get { return semesterInAYear; }
+            set { semesterInAYear = value; }
+        }
+
+        // --- שדות מחושבים (אינם נשמרים במסד הנתונים) ---
+
+        // שדה מחושב: האם הסטודנט עבר את הקורס (ציון עובר 56 ומעלה)
+        public bool IsPassed
+        {
+            get { return Grade.HasValue && Grade.Value >= 56; }
+        }
+
+        // שדה מחושב: תיאור מילולי של סטטוס הציון
+        public string GradeStatus
+        {
+            get
+            {
+                if (!Grade.HasValue)
+                    return "טרם הוזן ציון";
+                return Grade.Value >= 56 ? "עבר" : "נכשל";
+            }
+        }
+
+        public Lesson() { }
+    }
+}
+
+=== Role.cs === 
+﻿// Role.cs
+namespace Model
+{
+    /// <summary>
+    /// מייצגת תפקיד/הרשאה במערכת (Admin, Teacher, Student) מתוך טבלת RoleTBL
+    /// </summary>
+    public class Role : BaseEntity
+    {
+        private string roleName;
+
+        public string RoleName
+        {
+            get { return roleName; }
+            set { roleName = value; }
+        }
+
+        public Role() { }
+    }
+}
+
+=== RolesList.cs === 
+﻿// RolesList.cs
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Model
+{
+    public class RolesList : List<Role>
+    {
+        public RolesList() { }
+        public RolesList(IEnumerable<Role> list) : base(list) { }
+        public RolesList(IEnumerable<BaseEntity> list)
+            : base(list.Cast<Role>().ToList()) { }
+
+        // מיון תפקידים לפי שם
+        public RolesList OrderByName()
+        {
+            return new RolesList(this.OrderBy(r => r.RoleName));
+        }
+    }
+}
+
+=== Semester.cs === 
+﻿// Semester.cs
+namespace Model
+{
+    /// <summary>
+    /// מייצגת סוג סמסטר (סתיו, חורף, קיץ) מתוך טבלת SemesterTBL
+    /// </summary>
+    public class Semester : BaseEntity
+    {
+        private string semesterName;
+
+        public string SemesterName
+        {
+            get { return semesterName; }
+            set { semesterName = value; }
+        }
+
+        public Semester() { }
+    }
+}
+
+=== SemesterInAYear.cs === 
+﻿// SemesterInAYear.cs
+namespace Model
+{
+    /// <summary>
+    /// מייצגת מופע של סמסטר בשנת לימודים ספציפית (טבלת SemesterInAYearTBL).
+    /// תרגום מפתחות זרים ליחסי הכלה: מכילה אובייקט Semester ואובייקט AcademicYear.
+    /// </summary>
+    public class SemesterInAYear : BaseEntity
+    {
+        private Semester semester;
+        private AcademicYear year;
+
+        public Semester Semester
+        {
+            get { return semester; }
+            set { semester = value; }
+        }
+
+        public AcademicYear Year
+        {
+            get { return year; }
+            set { year = value; }
+        }
+
+        // שדה מחושב (אינו נשמר במסד הנתונים): תצוגה מלאה של הסמסטר והשנה
+        public string FullSemesterDisplay
+        {
+            get
+            {
+                string semName = Semester != null ? Semester.SemesterName : "";
+                string yrName = Year != null ? Year.AcademicYearName : "";
+                return $"{semName} ({yrName})".Trim();
+            }
+        }
+
+        public SemesterInAYear() { }
+    }
+}
+
+=== SemesterInAYearsList.cs === 
+﻿// SemesterInAYearsList.cs
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Model
+{
+    public class SemesterInAYearsList : List<SemesterInAYear>
+    {
+        public SemesterInAYearsList() { }
+        public SemesterInAYearsList(IEnumerable<SemesterInAYear> list) : base(list) { }
+        public SemesterInAYearsList(IEnumerable<BaseEntity> list)
+            : base(list.Cast<SemesterInAYear>().ToList()) { }
+
+        // סינון כל הסמסטרים השייכים לשנת לימודים מסוימת
+        public SemesterInAYearsList FilterByYearId(int yearId)
+        {
+            return new SemesterInAYearsList(this.Where(s => s.Year != null && s.Year.Id == yearId));
+        }
+
+        // מיון לפי שנת לימודים ולאחר מכן לפי מזהה סמסטר
+        public SemesterInAYearsList OrderByYearAndSemester()
+        {
+            return new SemesterInAYearsList(
+                this.OrderBy(s => s.Year?.AcademicYearName)
+                    .ThenBy(s => s.Semester?.Id));
+        }
+    }
+}
+
+=== SemestersList.cs === 
+﻿// SemestersList.cs
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Model
+{
+    public class SemestersList : List<Semester>
+    {
+        public SemestersList() { }
+        public SemestersList(IEnumerable<Semester> list) : base(list) { }
+        public SemestersList(IEnumerable<BaseEntity> list)
+            : base(list.Cast<Semester>().ToList()) { }
+
+        // מיון סמסטרים לפי מזהה
+        public SemestersList OrderById()
+        {
+            return new SemestersList(this.OrderBy(s => s.Id));
+        }
+    }
+}
+
+=== Student.cs === 
+﻿// Student.cs
+using System;
+using System.Linq;
+
+namespace Model
+{
+    /// <summary>
+    /// מייצגת סטודנט בקמפוס (טבלת StudentTBL).
+    /// יורשת מ-Person, מכילה אובייקטים עבור התואר והסטטוס האקדמי,
+    /// וכן אוסף פנימי של השיעורים בהם הסטודנט רשום (יחס יחיד-רבים).
+    /// </summary>
+    public class Student : Person
+    {
+        private Degree learnToDegree;        // יחס הכלה במקום LearnToDegreeId
+        private StudentStatus studentStatus; // יחס הכלה במקום StudentStatusId
+        private DateTime registrationDate = DateTime.Today;
+        private LessonsList lessonsList = new LessonsList(); // אוסף פנימי של שיעורי הסטודנט
+
+        public Degree LearnToDegree
+        {
+            get { return learnToDegree; }
+            set { learnToDegree = value; }
+        }
+
+        public StudentStatus StudentStatus
+        {
+            get { return studentStatus; }
+            set { studentStatus = value; }
+        }
+
+        public DateTime RegistrationDate
+        {
+            get { return registrationDate; }
+            set { registrationDate = value; }
+        }
+
+        public LessonsList LessonsList
+        {
+            get { return lessonsList; }
+            set { lessonsList = value ?? new LessonsList(); }
+        }
+
+        // --- שדות מחושבים (אינם נשמרים במסד הנתונים) ---
+
+        // שדה מחושב: ותק לימודים בשנים
+        public int StudyYears
+        {
+            get
+            {
+                int years = DateTime.Today.Year - RegistrationDate.Year;
+                if (RegistrationDate.Date > DateTime.Today.AddYears(-years))
+                {
+                    years--;
+                }
+                return years < 0 ? 0 : years;
+            }
+        }
+
+        // שדה מחושב: רשימת השיעורים/קורסים שהסטודנט סיים בהצלחה (ציון עובר)
+        public LessonsList FinishedCourses
+        {
+            get
+            {
+                if (LessonsList == null || LessonsList.Count == 0)
+                    return new LessonsList();
+                return new LessonsList(LessonsList.Where(lesson => lesson.IsPassed));
+            }
+        }
+
+        // שדה מחושב: סך נקודות הזכות שנצברו בקורסים שעברו בהצלחה
+        public int TotalCredits
+        {
+            get
+            {
+                return FinishedCourses
+                    .Where(l => l.Course != null)
+                    .Sum(l => l.Course.Credits);
+            }
+        }
+
+        // שדה מחושב: ממוצע ציונים משוקלל (לפי נקודות זכות) עבור שיעורים עם ציון
+        public double WeightedAverage
+        {
+            get
+            {
+                if (LessonsList == null || LessonsList.Count == 0)
+                    return 0;
+
+                var gradedLessons = LessonsList
+                    .Where(l => l.Grade.HasValue && l.Course != null && l.Course.Credits > 0)
+                    .ToList();
+
+                if (gradedLessons.Count == 0)
+                    return 0;
+
+                double totalWeightedScore = gradedLessons.Sum(l => l.Grade.Value * l.Course.Credits);
+                int totalWeight = gradedLessons.Sum(l => l.Course.Credits);
+
+                return totalWeight > 0 ? Math.Round(totalWeightedScore / totalWeight, 2) : 0;
+            }
+        }
+
+        // שדה מחושב: ממוצע ציונים אריתמטי רגיל עבור שיעורים עם ציון
+        public double SimpleAverage
+        {
+            get
+            {
+                if (LessonsList == null || LessonsList.Count == 0)
+                    return 0;
+
+                var gradedLessons = LessonsList.Where(l => l.Grade.HasValue).ToList();
+                if (gradedLessons.Count == 0)
+                    return 0;
+
+                return Math.Round(gradedLessons.Average(l => l.Grade.Value), 2);
+            }
+        }
+
+        public Student() { }
+    }
+}
+
+=== StudentsList.cs === 
+﻿// StudentsList.cs
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Model
+{
+    public class StudentsList : List<Student>
+    {
+        public StudentsList() { }
+        public StudentsList(IEnumerable<Student> list) : base(list) { }
+        public StudentsList(IEnumerable<BaseEntity> list)
+            : base(list.Cast<Student>().ToList()) { }
+
+        // מיון סטודנטים לפי שם מלא
+        public StudentsList OrderByFullName()
+        {
+            return new StudentsList(this.OrderBy(s => s.FullName));
+        }
+
+        // סינון סטודנטים לפי עיר מגורים
+        public StudentsList FilterByCity(int cityId)
+        {
+            return new StudentsList(this.Where(s => s.City != null && s.City.Id == cityId));
+        }
+
+        // סינון סטודנטים לפי סטטוס לימודים (למשל: מן המניין)
+        public StudentsList FilterByStatus(int statusId)
+        {
+            return new StudentsList(this.Where(s => s.StudentStatus != null && s.StudentStatus.Id == statusId));
+        }
+
+        // סינון סטודנטים לפי תואר נלמד
+        public StudentsList FilterByDegree(int degreeId)
+        {
+            return new StudentsList(this.Where(s => s.LearnToDegree != null && s.LearnToDegree.Id == degreeId));
+        }
+    }
+}
+
+=== StudentStatus.cs === 
+﻿// StudentStatus.cs
+namespace Model
+{
+    /// <summary>
+    /// מייצגת סטטוס סטודנט (מועמד, מן המניין, בוגר, הפסקת לימודים) מתוך טבלת StudentStatusTBL
+    /// </summary>
+    public class StudentStatus : BaseEntity
+    {
+        private string statusName;
+
+        public string StatusName
+        {
+            get { return statusName; }
+            set { statusName = value; }
+        }
+
+        public StudentStatus() { }
+    }
+}
+
+=== StudentStatusesList.cs === 
+﻿// StudentStatusesList.cs
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Model
+{
+    public class StudentStatusesList : List<StudentStatus>
+    {
+        public StudentStatusesList() { }
+        public StudentStatusesList(IEnumerable<StudentStatus> list) : base(list) { }
+        public StudentStatusesList(IEnumerable<BaseEntity> list)
+            : base(list.Cast<StudentStatus>().ToList()) { }
+
+        // מיון סטטוסים לפי מזהה
+        public StudentStatusesList OrderById()
+        {
+            return new StudentStatusesList(this.OrderBy(s => s.Id));
+        }
+    }
+}
+
+=== Teacher.cs === 
+﻿// Teacher.cs
+using System;
+using System.Linq;
+
+namespace Model
+{
+    /// <summary>
+    /// מייצגת מרצה בקמפוס (טבלת TeacherTBL).
+    /// יורשת מ-Person, מכילה אובייקט עבור הדרגה האקדמית,
+    /// וכן אוסף פנימי של השיעורים שהמרצה מלמד (יחס יחיד-רבים).
+    /// </summary>
+    public class Teacher : Person
+    {
+        private DateTime hireDate = DateTime.Today;
+        private AcademicRank academicRank; // יחס הכלה במקום AcademicRankId
+        private LessonsList lessonsList = new LessonsList(); // אוסף פנימי של שיעורי המרצה
+
+        public DateTime HireDate
+        {
+            get { return hireDate; }
+            set { hireDate = value; }
+        }
+
+        public AcademicRank AcademicRank
+        {
+            get { return academicRank; }
+            set { academicRank = value; }
+        }
+
+        public LessonsList LessonsList
+        {
+            get { return lessonsList; }
+            set { lessonsList = value ?? new LessonsList(); }
+        }
+
+        // --- שדות מחושבים (אינם נשמרים במסד הנתונים) ---
+
+        // שדה מחושב: ותק העסקה בשנים
+        public int SeniorityYears
+        {
+            get
+            {
+                int years = DateTime.Today.Year - HireDate.Year;
+                if (HireDate.Date > DateTime.Today.AddYears(-years))
+                {
+                    years--;
+                }
+                return years < 0 ? 0 : years;
+            }
+        }
+
+        // שדה מחושב: מספר הסטודנטים הייחודיים שהמרצה מלמד
+        public int TotalUniqueStudents
+        {
+            get
+            {
+                if (LessonsList == null || LessonsList.Count == 0)
+                    return 0;
+
+                return LessonsList
+                    .Where(l => l.Student != null)
+                    .Select(l => l.Student.Id)
+                    .Distinct()
+                    .Count();
+            }
+        }
+
+        // שדה מחושב: ממוצע הציונים שניתנו בשיעורי המרצה
+        public double AverageGivenGrade
+        {
+            get
+            {
+                if (LessonsList == null || LessonsList.Count == 0)
+                    return 0;
+
+                var gradedLessons = LessonsList.Where(l => l.Grade.HasValue).ToList();
+                if (gradedLessons.Count == 0)
+                    return 0;
+
+                return Math.Round(gradedLessons.Average(l => l.Grade.Value), 2);
+            }
+        }
+
+        public Teacher() { }
+    }
+}
+
+=== TeachersList.cs === 
+﻿// TeachersList.cs
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Model
+{
+    public class TeachersList : List<Teacher>
+    {
+        public TeachersList() { }
+        public TeachersList(IEnumerable<Teacher> list) : base(list) { }
+        public TeachersList(IEnumerable<BaseEntity> list)
+            : base(list.Cast<Teacher>().ToList()) { }
+
+        // מיון מרצים לפי ותק (מהוותיק לחדש)
+        public TeachersList OrderBySeniorityDescending()
+        {
+            return new TeachersList(this.OrderByDescending(t => t.SeniorityYears));
+        }
+
+        // סינון מרצים לפי דרגה אקדמית
+        public TeachersList FilterByRank(int rankId)
+        {
+            return new TeachersList(this.Where(t => t.AcademicRank != null && t.AcademicRank.Id == rankId));
+        }
+    }
+}
+
+=== User.cs === 
+﻿// User.cs
+namespace Model
+{
+    /// <summary>
+    /// מייצגת חשבון משתמש להתחברות למערכת (טבלת UserTBL).
+    /// תרגום מפתחות זרים ליחסי הכלה: מכילה אובייקט Role ואובייקט Person.
+    /// </summary>
+    public class User : BaseEntity
+    {
+        private string username;
+        private string passwordHash;
+        private Role role;     // יחס הכלה במקום Role (FK)
+        private Person person; // יחס הכלה במקום PersonId (FK)
+        private bool isActive = true;
+
+        public string Username
+        {
+            get { return username; }
+            set { username = value; }
+        }
+
+        public string PasswordHash
+        {
+            get { return passwordHash; }
+            set { passwordHash = value; }
+        }
+
+        public Role Role
+        {
+            get { return role; }
+            set { role = value; }
+        }
+
+        public Person Person
+        {
+            get { return person; }
+            set { person = value; }
+        }
+
+        public bool IsActive
+        {
+            get { return isActive; }
+            set { isActive = value; }
+        }
+
+        public User() { }
+    }
+}
+
+=== UsersList.cs === 
+﻿// UsersList.cs
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Model
+{
+    public class UsersList : List<User>
+    {
+        public UsersList() { }
+        public UsersList(IEnumerable<User> list) : base(list) { }
+        public UsersList(IEnumerable<BaseEntity> list)
+            : base(list.Cast<User>().ToList()) { }
+
+        // סינון משתמשים פעילים בלבד
+        public UsersList FilterActiveUsers()
+        {
+            return new UsersList(this.Where(u => u.IsActive));
+        }
+
+        // סינון משתמשים לפי תפקיד (Role)
+        public UsersList FilterByRole(int roleId)
+        {
+            return new UsersList(this.Where(u => u.Role != null && u.Role.Id == roleId));
+        }
+    }
+}
+
+=== BaseEntity.cs === 
+﻿// BaseEntity.cs
+namespace Model
+{
+    /// <summary>
+    /// מחלקת בסיס אבסטרקטית לכל ישויות המערכת.
+    /// מכילה את המפתח הראשי המשותף לכל הטבלאות במסד הנתונים.
+    /// </summary>
+    public abstract class BaseEntity
+    {
+        private int id;
+
+        public int Id
+        {
+            get { return id; }
+            set { id = value; }
+        }
+    }
+}
+
+=== Person.cs === 
+﻿// Person.cs
+using System;
+
+namespace Model
+{
+    /// <summary>
+    /// מחלקת בסיס אבסטרקטית לייצוג אדם בקמפוס (טבלת PersonTBL).
+    /// יורשת מ-BaseEntity ומהווה מחלקת אב עבור Student ו-Teacher.
+    /// </summary>
+    public abstract class Person : BaseEntity
+    {
+        private string firstName;
+        private string lastName;
+        private City city; // יחס הכלה במקום המפתח הזר CityId
+        private string phone;
+        private DateTime birthday = new DateTime(2000, 1, 1);
+        private DateTime createAt = DateTime.Now;
+        private string photoFileName = "DefaultImg.png";
+        private string street;
+        private int houseNumber;
+        private string zipCode;
+
+        public string FirstName
+        {
+            get { return firstName; }
+            set { firstName = value; }
+        }
+
+        public string LastName
+        {
+            get { return lastName; }
+            set { lastName = value; }
+        }
+
+        public City City
+        {
+            get { return city; }
+            set { city = value; }
+        }
+
+        public string Phone
+        {
+            get { return phone; }
+            set { phone = value; }
+        }
+
+        public DateTime Birthday
+        {
+            get { return birthday; }
+            set { birthday = value; }
+        }
+
+        public DateTime CreateAt
+        {
+            get { return createAt; }
+            set { createAt = value; }
+        }
+
+        public string PhotoFileName
+        {
+            get { return photoFileName; }
+            set { photoFileName = value; }
+        }
+
+        public string Street
+        {
+            get { return street; }
+            set { street = value; }
+        }
+
+        public int HouseNumber
+        {
+            get { return houseNumber; }
+            set { houseNumber = value; }
+        }
+
+        public string ZipCode
+        {
+            get { return zipCode; }
+            set { zipCode = value; }
+        }
+
+        // --- שדות מחושבים (אינם קיימים כעמודות במסד הנתונים) ---
+
+        // שדה מחושב: שם מלא של האדם
+        public string FullName
+        {
+            get { return $"{FirstName} {LastName}".Trim(); }
+        }
+
+        // שדה מחושב: חישוב גיל מדויק לפי תאריך הלידה והתאריך הנוכחי
+        public int Age
+        {
+            get
+            {
+                DateTime today = DateTime.Today;
+                int age = today.Year - Birthday.Year;
+                if (Birthday.Date > today.AddYears(-age))
+                {
+                    age--;
+                }
+                return age;
+            }
+        }
+
+        // שדה מחושב: כתובת מגורים מלאה
+        public string FullAddress
+        {
+            get
+            {
+                string cityStr = City != null ? City.CityName : "";
+                string zipStr = !string.IsNullOrEmpty(ZipCode) ? $", מיקוד {ZipCode}" : "";
+                return $"{Street} {HouseNumber}, {cityStr}{zipStr}".Trim();
+            }
+        }
+    }
+}
+
+=== AdminsList.cs === 
+﻿using System.Collections.Generic;
+using System.Linq;
+
+namespace Model
+{
+    public class AdminsList : List<Admin>
+    {
+        public AdminsList() { }
+        public AdminsList(IEnumerable<Admin> list) : base(list) { }
+        public AdminsList(IEnumerable<BaseEntity> list)
+            : base(list.Cast<Admin>().ToList()) { }
+
+        // מיון מנהלים לפי שם מלא בסדר עולה
+        public AdminsList OrderByFullName()
+        {
+            return new AdminsList(this.OrderBy(a => a.FullName));
+        }
+
+        // סינון מנהלים לפי מחלקה/תחום ניהול
+        public AdminsList FilterByDepartment(string department)
+        {
+            return new AdminsList(this.Where(a => a.Department != null && a.Department.Contains(department)));
+        }
+    }
+}
+
+=== Admin.cs === 
+﻿using System;
+
+namespace Model
+{
+    /// <summary>
+    /// מייצגת מנהל מערכת בקמפוס (טבלת AdminTBL).
+    /// יורשת מ-Person ומכילה פרטים ייחודיים למנהל (תאריך מינוי ותפקיד/מחלקה ניהולית).
+    /// </summary>
+    public class Admin : Person
+    {
+        private DateTime appointmentDate = DateTime.Today;
+        private string department;
+
+        public DateTime AppointmentDate
+        {
+            get { return appointmentDate; }
+            set { appointmentDate = value; }
+        }
+
+        public string Department
+        {
+            get { return department; }
+            set { department = value; }
+        }
+
+        // שדה מחושב (אינו נשמר במסד הנתונים): ותק בתפקיד ניהולי בשנים
+        public int ManagementYears
+        {
+            get
+            {
+                int years = DateTime.Today.Year - AppointmentDate.Year;
+                if (AppointmentDate.Date > DateTime.Today.AddYears(-years))
+                {
+                    years--;
+                }
+                return years < 0 ? 0 : years;
+            }
+        }
+
+        public Admin() { }
+    }
+}
+
+=== LessonsList.cs === 
+﻿// LessonsList.cs
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Model
+{
+    public class LessonsList : List<Lesson>
+    {
+        public LessonsList() { }
+        public LessonsList(IEnumerable<Lesson> list) : base(list) { }
+        public LessonsList(IEnumerable<BaseEntity> list)
+            : base(list.Cast<Lesson>().ToList()) { }
+
+        // מיון שיעורים לפי ציון מהגבוה לנמוך (ציונים שטרם הוזנו יופיעו בסוף)
+        public LessonsList OrderByGradeDescending()
+        {
+            return new LessonsList(this.OrderByDescending(l => l.Grade ?? -1));
+        }
+
+        // סינון שיעורים של סטודנט ספציפי לפי מזהה
+        public LessonsList FilterByStudentId(int studentId)
+        {
+            return new LessonsList(this.Where(l => l.Student != null && l.Student.Id == studentId));
+        }
+
+        // סינון שיעורים של מרצה ספציפי לפי מזהה
+        public LessonsList FilterByTeacherId(int teacherId)
+        {
+            return new LessonsList(this.Where(l => l.Teacher != null && l.Teacher.Id == teacherId));
+        }
+
+        // סינון שיעורים לפי קורס וסמסטר
+        public LessonsList FilterByCourseAndSemester(int courseId, int semesterInAYearId)
+        {
+            return new LessonsList(this.Where(l =>
+                l.Course != null && l.Course.Id == courseId &&
+                l.SemesterInAYear != null && l.SemesterInAYear.Id == semesterInAYearId));
+        }
+
+        // סינון קורסים בהם הסטודנט עבר בהצלחה
+        public LessonsList FilterPassedLessons()
+        {
+            return new LessonsList(this.Where(l => l.IsPassed));
+        }
+
+        // הוספת פקטור של 5 נקודות לכל השיעורים ברשימה (Action<Lesson>)
+        public void GiveBonus(int points)
+        {
+            this.ForEach(lesson =>
+            {
+                if (lesson.Grade.HasValue)
+                    lesson.Grade = Math.Min(100, lesson.Grade.Value + points);
+            });
+        }
+
+    }
+}
+
