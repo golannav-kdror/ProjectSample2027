@@ -36,5 +36,23 @@ namespace ViewModel
             }
             return list.FirstOrDefault(r => r.Id == id);
         }
+
+        protected override string CreateInsertSQL(BaseEntity entity)
+        {
+            AcademicRank rank = entity as AcademicRank;
+            return $"INSERT INTO AcademicRankTBL (RankName) VALUES (N'{rank.RankName}')";
+        }
+
+        protected override string CreateUpdateSQL(BaseEntity entity)
+        {
+            AcademicRank rank = entity as AcademicRank;
+            return $"UPDATE AcademicRankTBL SET RankName = N'{rank.RankName}' WHERE Id = {rank.Id}";
+        }
+
+        protected override string CreateDeleteSQL(BaseEntity entity)
+        {
+            AcademicRank rank = entity as AcademicRank;
+            return $"DELETE FROM AcademicRankTBL WHERE Id = {rank.Id}";
+        }
     }
 }

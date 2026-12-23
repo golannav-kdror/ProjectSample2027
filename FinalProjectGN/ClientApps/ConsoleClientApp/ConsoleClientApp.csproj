@@ -94,6 +94,7 @@
     <Compile Include="ViewModel\AcademicYearDB.cs" />
     <Compile Include="ViewModel\AdminDB.cs" />
     <Compile Include="ViewModel\BaseDB.cs" />
+    <Compile Include="ViewModel\ChangeEntity.cs" />
     <Compile Include="ViewModel\CityDB.cs" />
     <Compile Include="ViewModel\CourseDB.cs" />
     <Compile Include="ViewModel\DegreeDB.cs" />

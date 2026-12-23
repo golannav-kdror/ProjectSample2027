@@ -30,31 +30,69 @@ namespace ViewModel
             return new TeachersList(base.Select());
         }
 
-        public TeachersList SelectByName(string firstName, string lastName)
-        {
-            command.CommandText = $"SELECT *, PersonTBL.Id AS Id FROM (PersonTBL INNER JOIN TeacherTBL ON PersonTBL.Id = TeacherTBL.Id) " +
-                                  $"WHERE FirstName = N'{firstName}' AND LastName = N'{lastName}'";
-            return new TeachersList(base.Select());
-        }
-
         public Teacher SelectById(int id)
         {
             command.CommandText = $"SELECT *, PersonTBL.Id AS Id FROM (PersonTBL INNER JOIN TeacherTBL ON PersonTBL.Id = TeacherTBL.Id) " +
                                   $"WHERE PersonTBL.Id = {id}";
             List<BaseEntity> list = base.Select();
-            if (list.Count == 1)
-                return list[0] as Teacher;
-            return null;
+            return list.Count == 1 ? list[0] as Teacher : null;
         }
 
-        /// <summary>
-        /// טעינת רשימת השיעורים הפנימית (LessonsList) שהמרצה מלמד ממסד הנתונים
-        /// </summary>
         public void LoadLessons(Teacher teacher)
         {
             if (teacher == null) return;
             LessonDB lessonDB = new LessonDB();
             teacher.LessonsList = lessonDB.SelectByTeacherId(teacher.Id);
+        }
+
+        public override void Insert(BaseEntity entity)
+        {
+            Teacher teacher = entity as Teacher;
+            if (teacher != null)
+            {
+                base.Insert(teacher);
+                inserted.Add(new ChangeEntity(this.CreateInsertSQL, teacher));
+            }
+        }
+
+        public override void Update(BaseEntity entity)
+        {
+            Teacher teacher = entity as Teacher;
+            if (teacher != null)
+            {
+                base.Update(teacher);
+                updated.Add(new ChangeEntity(this.CreateUpdateSQL, teacher));
+            }
+        }
+
+        public override void Delete(BaseEntity entity)
+        {
+            Teacher teacher = entity as Teacher;
+            if (teacher != null)
+            {
+                deleted.Add(new ChangeEntity(this.CreateDeleteSQL, teacher));
+                base.Delete(teacher);
+            }
+        }
+
+        protected override string CreateInsertSQL(BaseEntity entity)
+        {
+            Teacher t = entity as Teacher;
+            return $"INSERT INTO TeacherTBL (Id, HireDate, AcademicRankId) " +
+                   $"VALUES ({t.Id}, '{t.HireDate:yyyy-MM-dd}', {t.AcademicRank.Id})";
+        }
+
+        protected override string CreateUpdateSQL(BaseEntity entity)
+        {
+            Teacher t = entity as Teacher;
+            return $"UPDATE TeacherTBL SET HireDate = '{t.HireDate:yyyy-MM-dd}', AcademicRankId = {t.AcademicRank.Id} " +
+                   $"WHERE Id = {t.Id}";
+        }
+
+        protected override string CreateDeleteSQL(BaseEntity entity)
+        {
+            Teacher t = entity as Teacher;
+            return $"DELETE FROM TeacherTBL WHERE Id = {t.Id}";
         }
     }
 }

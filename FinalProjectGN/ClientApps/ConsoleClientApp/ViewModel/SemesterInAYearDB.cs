@@ -14,16 +14,13 @@ namespace ViewModel
 
         protected override BaseEntity CreateModel(BaseEntity entity)
         {
-            SemesterInAYear item = entity as SemesterInAYear;
-            item.Id = (int)reader["Id"];
-
-            int semesterId = (int)reader["SemesterId"];
-            item.Semester = SemesterDB.SelectById(semesterId);
-
+            SemesterInAYear siy = entity as SemesterInAYear;
+            siy.Id = (int)reader["Id"];
             int yearId = (int)reader["YearId"];
-            item.Year = AcademicYearDB.SelectById(yearId);
-
-            return item;
+            siy.Year = AcademicYearDB.SelectById(yearId);
+            int semesterId = (int)reader["SemesterId"];
+            siy.Semester = SemesterDB.SelectById(semesterId);
+            return siy;
         }
 
         public SemesterInAYearsList SelectAll()
@@ -41,6 +38,24 @@ namespace ViewModel
                 list = db.SelectAll();
             }
             return list.FirstOrDefault(s => s.Id == id);
+        }
+
+        protected override string CreateInsertSQL(BaseEntity entity)
+        {
+            SemesterInAYear siy = entity as SemesterInAYear;
+            return $"INSERT INTO SemesterInAYearTBL (YearId, SemesterId) VALUES ({siy.Year.Id}, {siy.Semester.Id})";
+        }
+
+        protected override string CreateUpdateSQL(BaseEntity entity)
+        {
+            SemesterInAYear siy = entity as SemesterInAYear;
+            return $"UPDATE SemesterInAYearTBL SET YearId = {siy.Year.Id}, SemesterId = {siy.Semester.Id} WHERE Id = {siy.Id}";
+        }
+
+        protected override string CreateDeleteSQL(BaseEntity entity)
+        {
+            SemesterInAYear siy = entity as SemesterInAYear;
+            return $"DELETE FROM SemesterInAYearTBL WHERE Id = {siy.Id}";
         }
     }
 }

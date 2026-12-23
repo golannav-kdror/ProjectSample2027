@@ -36,5 +36,23 @@ namespace ViewModel
             }
             return list.FirstOrDefault(s => s.Id == id);
         }
+
+        protected override string CreateInsertSQL(BaseEntity entity)
+        {
+            Semester semester = entity as Semester;
+            return $"INSERT INTO SemesterTBL (SemesterName) VALUES (N'{semester.SemesterName}')";
+        }
+
+        protected override string CreateUpdateSQL(BaseEntity entity)
+        {
+            Semester semester = entity as Semester;
+            return $"UPDATE SemesterTBL SET SemesterName = N'{semester.SemesterName}' WHERE Id = {semester.Id}";
+        }
+
+        protected override string CreateDeleteSQL(BaseEntity entity)
+        {
+            Semester semester = entity as Semester;
+            return $"DELETE FROM SemesterTBL WHERE Id = {semester.Id}";
+        }
     }
 }

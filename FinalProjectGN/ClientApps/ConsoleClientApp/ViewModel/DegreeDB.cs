@@ -36,5 +36,23 @@ namespace ViewModel
             }
             return list.FirstOrDefault(d => d.Id == id);
         }
+
+        protected override string CreateInsertSQL(BaseEntity entity)
+        {
+            Degree degree = entity as Degree;
+            return $"INSERT INTO DegreeTBL (DegreeName) VALUES (N'{degree.DegreeName}')";
+        }
+
+        protected override string CreateUpdateSQL(BaseEntity entity)
+        {
+            Degree degree = entity as Degree;
+            return $"UPDATE DegreeTBL SET DegreeName = N'{degree.DegreeName}' WHERE Id = {degree.Id}";
+        }
+
+        protected override string CreateDeleteSQL(BaseEntity entity)
+        {
+            Degree degree = entity as Degree;
+            return $"DELETE FROM DegreeTBL WHERE Id = {degree.Id}";
+        }
     }
 }

@@ -16,7 +16,7 @@ namespace ViewModel
         {
             Role role = entity as Role;
             role.Id = (int)reader["Id"];
-            role.RoleName = reader["RoleName"] != System.DBNull.Value ? reader["RoleName"].ToString() : string.Empty;
+            role.RoleName = reader["RoleName"].ToString();
             return role;
         }
 
@@ -35,6 +35,24 @@ namespace ViewModel
                 list = db.SelectAll();
             }
             return list.FirstOrDefault(r => r.Id == id);
+        }
+
+        protected override string CreateInsertSQL(BaseEntity entity)
+        {
+            Role role = entity as Role;
+            return $"INSERT INTO RoleTBL (RoleName) VALUES (N'{role.RoleName}')";
+        }
+
+        protected override string CreateUpdateSQL(BaseEntity entity)
+        {
+            Role role = entity as Role;
+            return $"UPDATE RoleTBL SET RoleName = N'{role.RoleName}' WHERE Id = {role.Id}";
+        }
+
+        protected override string CreateDeleteSQL(BaseEntity entity)
+        {
+            Role role = entity as Role;
+            return $"DELETE FROM RoleTBL WHERE Id = {role.Id}";
         }
     }
 }

@@ -30,15 +30,27 @@ namespace ViewModel
         {
             command.CommandText = $"SELECT * FROM CourseTBL WHERE Id = {id}";
             List<BaseEntity> list = base.Select();
-            if (list.Count == 1)
-                return list[0] as Course;
-            return null;
+            return list.Count == 1 ? list[0] as Course : null;
         }
 
-        public CoursesList SelectByName(string courseName)
+        protected override string CreateInsertSQL(BaseEntity entity)
         {
-            command.CommandText = $"SELECT * FROM CourseTBL WHERE CourseName LIKE N'%{courseName}%'";
-            return new CoursesList(base.Select());
+            Course c = entity as Course;
+            return $"INSERT INTO CourseTBL (CourseName, Description, Credits) " +
+                   $"VALUES (N'{c.CourseName}', N'{c.Description}', {c.Credits})";
+        }
+
+        protected override string CreateUpdateSQL(BaseEntity entity)
+        {
+            Course c = entity as Course;
+            return $"UPDATE CourseTBL SET CourseName = N'{c.CourseName}', Description = N'{c.Description}', " +
+                   $"Credits = {c.Credits} WHERE Id = {c.Id}";
+        }
+
+        protected override string CreateDeleteSQL(BaseEntity entity)
+        {
+            Course c = entity as Course;
+            return $"DELETE FROM CourseTBL WHERE Id = {c.Id}";
         }
     }
 }
